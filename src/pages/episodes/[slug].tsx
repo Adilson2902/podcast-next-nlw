@@ -47,7 +47,7 @@ export default function Episode({ episode }: EpisodeProps) {
         <Image
           width={700}
           height={160}
-          src={episode.thumbnail}
+          src={episode.thumbnail} alt=""
           objectFit="cover"
         />
         <button type="button" onClick={() => play(episode)}>

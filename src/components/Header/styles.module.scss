@@ -23,3 +23,9 @@
 
 
 }
+
+@media (max-width: 740px) {
+  .headerContainer { padding: 1rem; height: auto; gap: .8rem; }
+  .headerContainer img { max-width: 52%; }
+  .headerContainer p { display: none; }
+}

@@ -1,7 +1,7 @@
 .homepage {
   padding: 0 4rem;
-  height: calc(100vh - 6.5rem);
-  overflow-y: scroll;
+  max-width: 1300px;
+  margin: 0 auto;
 
   h2 {
     margin-top: 3rem;
@@ -171,4 +171,15 @@
       }
     }
   }
+}
+
+.latestEpisodes ul li .episodeDetails { min-width: 0; }
+.allEpisodes { overflow-x: auto; }
+.allEpisodes table th { color: #535557; }
+.allEpisodes table td button { width: 44px; height: 44px; }
+@media (max-width: 850px) {
+  .homepage { padding: 0 1rem; }
+  .latestEpisodes ul { grid-template-columns: minmax(0, 1fr); }
+  .allEpisodes table th, .allEpisodes table td { padding: .6rem .3rem; }
+  .allEpisodes table tr > :nth-child(3), .allEpisodes table tr > :nth-child(4) { display: none; }
 }

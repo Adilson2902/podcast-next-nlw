@@ -34,7 +34,7 @@ type PlayerContextProviderProps = {
 }
 
 export function PlayerContextProvider({ children }: PlayerContextProviderProps) {
-  const [episodeList, setEpisodeList] = useState([]);
+  const [episodeList, setEpisodeList] = useState<Episode[]>([]);
   const [currentEpisodeIndex, setCurrentEpisodeIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLooping, setIsLooping] = useState(false);
@@ -70,17 +70,17 @@ export function PlayerContextProvider({ children }: PlayerContextProviderProps) 
 
   function clearPlayerState() {
     setEpisodeList([]);
+    setIsPlaying(false);
     setCurrentEpisodeIndex(0);
   }
 
   const hasPrevious = currentEpisodeIndex > 0;
-  const hasNext = isShuffling || (currentEpisodeIndex + 1) < episodeList.length
+  const hasNext = (isShuffling && episodeList.length > 1) || currentEpisodeIndex + 1 < episodeList.length;
 
   function playNext() {
-    if (isShuffling) {
-      const nextRandomEpisodeIndex = Math.floor(Math.random() * episodeList.length)
-
-      setCurrentEpisodeIndex(nextRandomEpisodeIndex);
+    if (isShuffling && episodeList.length > 1) {
+      const offset = 1 + Math.floor(Math.random() * (episodeList.length - 1));
+      setCurrentEpisodeIndex((currentEpisodeIndex + offset) % episodeList.length);
     } else if (hasNext) {
       setCurrentEpisodeIndex(currentEpisodeIndex + 1);
     }
